@@ -45,3 +45,7 @@ ui:
     maxReplicas: 5
     targetCPUUtilizationPercentage: 70
     scaleDownStabilizationSeconds: 60
+gateway:
+  className: eg
+  createGatewayClass: true
+  listenerPort: 80
