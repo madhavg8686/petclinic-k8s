@@ -1,0 +1,47 @@
+api:
+  image:
+    repository: petclinic-api
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  port: 9966
+  replicaCount: 2
+  config:
+    SERVER_SERVLET_CONTEXT_PATH: "/"
+    MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED: "true"
+  secret:
+    SPRING_DATASOURCE_USERNAME: "sa"
+    SPRING_DATASOURCE_PASSWORD: ""
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 768Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+    scaleDownStabilizationSeconds: 60
+
+ui:
+  image:
+    repository: petclinic-ui
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  port: 8080
+  replicaCount: 2
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    scaleDownStabilizationSeconds: 60
