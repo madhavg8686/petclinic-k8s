@@ -52,7 +52,6 @@ charts/petclinic/         Helm chart
   values.yaml
   templates/              Deployments, Services, ConfigMap, Secret, HPAs, Gateway, HTTPRoute
 loadtest/loadtest.js      k6 load test
-docs/screenshots/         HPA scaling evidence
 ```
 
 ## Tested environment
@@ -252,28 +251,6 @@ Configuration confirmed by the same output: min replicas 2, max replicas 6, CPU 
 | 13m | New size: 2 (minimum) | All metrics below target |
 
 At capture time the UI reported 2 current / 2 desired pods with CPU at 2% of request.
-
-### Screenshots
-
-Evidence is stored in `docs/screenshots/`:
-
-| Evidence | File |
-|---|---|
-| HPA at baseline: 2 replicas, CPU around 1-5% | `docs/screenshots/01-baseline-hpa.png` |
-| UI HPA events: 2 → 5 → 2 | `docs/screenshots/02-ui-hpa-events.png` |
-| API HPA events: 2 → 6 → 2 | `docs/screenshots/03-api-hpa-events.png` |
-
-**HPA at baseline (2 replicas, CPU 1-5% of request, target 70%)**
-
-![HPA at baseline](docs/screenshots/01-baseline-hpa.png)
-
-**UI HPA: scaled 2 → 5 and back to 2**
-
-![UI HPA events](docs/screenshots/02-ui-hpa-events.png)
-
-**API HPA: scaled 2 → 4 → 6 and back to 2**
-
-![API HPA events](docs/screenshots/03-api-hpa-events.png)
 
 ## Rollback
 
